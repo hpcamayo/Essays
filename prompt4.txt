@@ -1,0 +1,295 @@
+Your task has two parts:
+
+1. Update `AGENTS.md` to add a new command: `COMMAND: FUSION PASS`.
+2. Execute only `COMMAND: FUSION PASS`.
+
+The purpose of this new command is to create a third working draft before sentence-level editing, when the initial pass has identified one draft as structurally stronger and another draft, or several other drafts, as useful salvage sources.
+
+ All project-specific decisions must come from the existing output files created by `COMMAND: INITIAL PASS`.
+
+First, update `AGENTS.md`.
+
+Make the following changes.
+
+1. In the command list, add:
+
+```text
+COMMAND: FUSION PASS
+```
+
+Place it immediately after:
+
+```text
+COMMAND: INITIAL PASS
+```
+
+3. In the standard output naming section, add these files:
+
+```text
+outputs/current/03b_working_fused_draft.md
+outputs/current/03c_fusion_report.md
+```
+
+They should come after:
+
+```text
+outputs/current/03_initial_editorial_strategy.md
+```
+
+4. Add the full command definition below to `AGENTS.md`, placing it after the definition of `COMMAND: INITIAL PASS` and before `COMMAND: SENTENCE PASS`.
+
+````markdown
+---
+
+# COMMAND: FUSION PASS
+
+## Purpose
+
+Creates a new working draft before sentence-level editing.
+
+This command is used when the initial pass identifies one draft as structurally superior and another draft, or several other drafts, as richer, denser, more conceptually ambitious, more stylistically alive, or otherwise useful as salvage material.
+
+The goal is to create a fused working draft that preserves the clear sequence of the recommended base draft while recovering selected density, fuller examples, stronger conceptual material, better transitions, and useful passages from salvage drafts.
+
+This is a pre-editing reconstruction.
+
+The fused draft should be ready for `COMMAND: SENTENCE PASS`.
+
+## Outputs
+
+This command produces:
+
+```text
+outputs/current/03b_working_fused_draft.md
+outputs/current/03c_fusion_report.md
+````
+
+## Inputs
+
+Read:
+
+```text
+outputs/current/00_ingestion_report.md
+outputs/current/01_multi_draft_synthesis.md
+outputs/current/02_style_dna.md
+outputs/current/03_initial_editorial_strategy.md
+inputs/drafts/
+```
+
+If normalized versions exist in:
+
+```text
+working/normalized_inputs/
+```
+
+you may read those too, but original files in `inputs/` must not be modified.
+
+## Required work
+
+Use the recommended base draft identified by the initial pass as the backbone.
+
+Use the non-base draft or drafts only as salvage sources.
+
+If the initial pass does not clearly identify a base draft, infer the base draft from:
+
+1. strongest structure
+2. strongest sequence
+3. clearest argumentative progression
+4. highest readiness for sentence-level editing
+
+If the initial pass does not clearly identify salvage drafts, infer them from:
+
+1. richer conceptual material
+2. stronger examples
+3. more vivid passages
+4. better transitions
+5. abandoned ideas worth recovering
+6. denser or more ambitious sections
+
+Recover from salvage drafts:
+
+* fuller conceptual explanations
+* stronger long paragraphs or sustained argumentative passages
+* examples that prevent abstraction from floating
+* transitions that create better movement
+* material specifically marked as worth preserving in the initial pass
+* density needed to match the Style DNA paragraph profile
+* stronger versions of arguments that the base draft states too quickly
+* fuller versions of sections that the initial strategy marked as needing expansion
+* useful fragments from non-base drafts
+* abandoned ideas that strengthen the essay’s actual argument
+
+Do not recover:
+
+* redundant definitions
+* bloated paragraphs
+* unsupported grand claims
+* duplicated sections
+* material that breaks the base draft’s structure
+* excessive technical detail unless the initial strategy recommends preserving it
+* passages that sound impressive but do not add argumentative work
+* material that increases abstraction without adding mechanism, image, example, consequence, or clarification
+* material that contradicts the essay’s emerging thesis unless preserved as a deliberate tension or counterargument
+
+Apply the Style DNA paragraph length profile lightly.
+
+Use the paragraph-length guidance from:
+
+```text
+outputs/current/02_style_dna.md
+```
+
+Do not mechanically force paragraph lengths.
+
+The goal is flow, breath, and pacing.
+
+The fused draft should preserve the base draft’s sequence while selectively restoring useful density from the salvage draft or drafts.
+
+## Generic fusion method
+
+Proceed section by section.
+
+For each section or paragraph in the base draft:
+
+1. Identify its function in the essay.
+2. Check the initial strategy and multi-draft synthesis for related salvage material.
+3. Decide whether the section should remain compact or be expanded.
+4. If expansion is useful, recover only the strongest relevant material.
+5. Integrate recovered material so the section reads as one continuous draft, not as stitched fragments.
+6. Avoid final polishing.
+7. Preserve the author’s voice and argumentative posture.
+8. Keep the fused draft ready for later sentence-level editing.
+
+The fused draft should not look like a comparison document.
+
+It should read as a complete working draft.
+
+## Output: working fused draft
+
+Create:
+
+```text
+outputs/current/03b_working_fused_draft.md
+```
+
+Use this structure:
+
+```markdown
+# Working Fused Draft
+
+[Essay text only. No editorial comments inside the essay.]
+```
+
+The essay text should remain in the same language as the drafts.
+
+Do not include a final editorial memo inside this file.
+
+Do not include sentence-edit tables.
+
+Do not include comments to the user.
+
+This file should be readable as a complete working draft, but it is not the final essay.
+
+## Output: fusion report
+
+Create:
+
+```text
+outputs/current/03c_fusion_report.md
+```
+
+Use this structure:
+
+```markdown
+# Fusion Report
+
+## Summary
+
+## Basis for fusion decisions
+
+## Sections expanded
+
+## Sections left mostly untouched
+
+## Sections deliberately not recovered
+
+## Material recovered from salvage drafts
+
+## Material rejected from salvage drafts
+
+## Paragraph length changes
+
+## Style DNA alignment
+
+## Risks introduced by fusion
+
+## Source gaps made more visible by fusion
+
+## Unresolved decisions for the user
+
+## Recommended next command
+```
+
+The recommended next command should be:
+
+```text
+COMMAND: SENTENCE PASS
+```
+
+## File handling
+
+Before writing either output file:
+
+1. Check whether the same file already exists in `outputs/current/`.
+2. If it exists, copy the old version to `outputs/archive/` with a timestamp.
+3. Then write the new version to `outputs/current/`.
+
+Append a log entry to:
+
+```text
+command_logs/command_log.md
+```
+
+The log entry should include:
+
+* timestamp
+* command executed
+* input files read
+* output files written
+* unresolved issues
+
+## Chat response after command
+
+After completing the command, respond briefly with:
+
+* confirmation that `AGENTS.md` was updated
+* confirmation that the fused draft was created
+* base draft used
+* salvage draft or drafts used
+* main sections expanded
+* main material rejected
+* whether the fused draft is ready for sentence pass
+* recommended next command
+
+Do not paste the full fused draft into chat unless the user asks.
+
+````
+
+5. Update the definition of `COMMAND: SENTENCE PASS`.
+
+Add this rule near the top of its Inputs or Required Work section:
+
+```markdown
+If `outputs/current/03b_working_fused_draft.md` exists, use it as the base text for sentence editing.
+
+Otherwise, use the recommended base draft from `outputs/current/03_initial_editorial_strategy.md` or `outputs/current/01_multi_draft_synthesis.md`.
+
+Do not ignore the fused draft if it exists.
+````
+
+6. Update `COMMAND: STATUS` so it recognizes these new files as part of the workflow:
+
+```text
+outputs/current/03b_working_fused_draft.md
+outputs/current/03c_fusion_report.md
+```
